@@ -5,7 +5,7 @@ Four terminal front ends for [tuning_fork](https://hex.pm/packages/tuning_fork),
 ```elixir
 def deps do
   [
-    {:tuning_fork_drafter, "~> 0.1"}
+    {:tuning_fork_drafter, "~> 0.2"}
   ]
 end
 ```

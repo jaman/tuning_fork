@@ -8,7 +8,7 @@ fetched from Sonic Pi's repository the first time each is played and kept under
 def deps do
   [
     {:tuning_fork, "~> 0.1.12"},
-    {:tuning_fork_samples, "~> 0.1"}
+    {:tuning_fork_samples, "~> 0.2"}
   ]
 end
 ```

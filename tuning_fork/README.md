@@ -11,7 +11,7 @@ image, Livebook, CI, a machine with no sound card and no C compiler.
 ```elixir
 def deps do
   [
-    {:tuning_fork, "~> 0.1"},
+    {:tuning_fork, "~> 0.2"},
     {:tuning_fork_speaker, "~> 0.1.12"},
     {:tuning_fork_midi, "~> 0.1.12"},
     {:tuning_fork_samples, "~> 0.1.12"}

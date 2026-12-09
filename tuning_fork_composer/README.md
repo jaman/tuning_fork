@@ -7,7 +7,7 @@ same composer can be drawn by a terminal, a notebook or a web page.
 def deps do
   [
     {:tuning_fork, "~> 0.1.12"},
-    {:tuning_fork_composer, "~> 0.1"}
+    {:tuning_fork_composer, "~> 0.2"}
   ]
 end
 ```

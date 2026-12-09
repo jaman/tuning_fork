@@ -13,7 +13,7 @@ Mix.install([
   {:tuning_fork, "~> 0.1.12"},
   {:tuning_fork_samples, "~> 0.1.12"},
   {:tuning_fork_midi, "~> 0.1.12"},
-  {:tuning_fork_kino, "~> 0.1"}
+  {:tuning_fork_kino, "~> 0.2"}
 ])
 ```
 

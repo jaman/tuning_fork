@@ -8,7 +8,7 @@ loads your copy when a synth is opened.
 def deps do
   [
     {:tuning_fork, "~> 0.1.12"},
-    {:tuning_fork_mt32, "~> 0.1"}
+    {:tuning_fork_mt32, "~> 0.2"}
   ]
 end
 ```

@@ -7,7 +7,7 @@ in pure Elixir. It needs no `ffmpeg` and no native code.
 def deps do
   [
     {:tuning_fork, "~> 0.1.12"},
-    {:tuning_fork_wma, "~> 0.1"}
+    {:tuning_fork_wma, "~> 0.2"}
   ]
 end
 ```

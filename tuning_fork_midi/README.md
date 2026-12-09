@@ -13,7 +13,7 @@ MIDI device; without it, everything else still works, including writing a `.mid`
 def deps do
   [
     {:tuning_fork, "~> 0.1.12"},
-    {:tuning_fork_midi, "~> 0.1"}
+    {:tuning_fork_midi, "~> 0.2"}
   ]
 end
 ```

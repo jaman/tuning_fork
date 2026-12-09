@@ -10,7 +10,7 @@ renders to a buffer, writes a WAV, or hands audio to a browser never builds any 
 def deps do
   [
     {:tuning_fork, "~> 0.1"},
-    {:tuning_fork_speaker, "~> 0.1"}
+    {:tuning_fork_speaker, "~> 0.2"}
   ]
 end
 ```
