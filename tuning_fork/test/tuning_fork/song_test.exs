@@ -8,7 +8,7 @@ defmodule TuningFork.SongTest do
   defp song do
     Song.new(
       id: "night",
-      title: "Night Harbour",
+      title: "Night Harbor",
       bpm: 112,
       time_signature: {4, 4},
       key: %{"tonic" => "D", "mode" => "minor"},
@@ -53,7 +53,7 @@ defmodule TuningFork.SongTest do
       round_tripped = original |> Song.to_map() |> Song.from_map()
 
       assert round_tripped.id == "night"
-      assert round_tripped.title == "Night Harbour"
+      assert round_tripped.title == "Night Harbor"
       assert round_tripped.bpm == 112.0
       assert round_tripped.time_signature == {4, 4}
       assert round_tripped.key == %{"tonic" => "D", "mode" => "minor"}

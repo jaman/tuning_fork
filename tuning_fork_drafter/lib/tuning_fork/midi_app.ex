@@ -175,7 +175,7 @@ defmodule TuningFork.MidiApp do
 
   def footer_text(state), do: state.said
 
-  defp body(%{help: true}), do: Enum.map(reference(), &label(&1, style: %{fg: colour_of(&1)}))
+  defp body(%{help: true}), do: Enum.map(reference(), &label(&1, style: %{fg: color_of(&1)}))
 
   defp body(state) do
     [
@@ -192,8 +192,8 @@ defmodule TuningFork.MidiApp do
     lit_out = state.snapshot.sounding
 
     for note <- @low..@high do
-      {glyph, colour} = key_look(note, note in lit_in, note in lit_out)
-      label(glyph, style: %{fg: colour})
+      {glyph, color} = key_look(note, note in lit_in, note in lit_out)
+      label(glyph, style: %{fg: color})
     end
   end
 
@@ -249,8 +249,8 @@ defmodule TuningFork.MidiApp do
     state.snapshot.events
     |> Enum.take(@kept)
     |> Enum.map(fn {side, event, _at} ->
-      {arrow, colour} = if side == :in, do: {"← ", :blue}, else: {"→ ", :yellow}
-      label(arrow <> describe(event), style: %{fg: colour})
+      {arrow, color} = if side == :in, do: {"← ", :blue}, else: {"→ ", :yellow}
+      label(arrow <> describe(event), style: %{fg: color})
     end)
   end
 
@@ -424,9 +424,9 @@ defmodule TuningFork.MidiApp do
     :exit, _reason -> {:stop, :normal}
   end
 
-  defp colour_of(""), do: :bright_black
-  defp colour_of("  " <> _rest), do: :white
-  defp colour_of(_heading), do: :cyan
+  defp color_of(""), do: :bright_black
+  defp color_of("  " <> _rest), do: :white
+  defp color_of(_heading), do: :cyan
 
   @doc "The key reference `?` shows, one line each."
   @spec reference() :: [String.t()]

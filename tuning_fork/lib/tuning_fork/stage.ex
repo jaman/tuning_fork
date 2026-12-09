@@ -340,7 +340,7 @@ defmodule TuningFork.Stage do
 
   `opts` are `TuningFork.Pattern.Player.new/3`'s: `:cps`, `:voice`, `:voices` and
   `:parallel`. The
-  pattern is synthesised in a process of its own (`TuningFork.Pattern.Ahead`), a few
+  pattern is synthesized in a process of its own (`TuningFork.Pattern.Ahead`), a few
   chunks ahead of the stream, so a change to it — `update_pattern/3`, `pattern_gain/2`,
   `pattern_cps/2`, `hush/1` — sounds within those chunks, and `cycle/1` reports the
   place the synthesis has reached.

@@ -45,7 +45,7 @@ defmodule TuningFork.SampleTest do
       assert Sample.frames(s) == div(byte_size(pcm), 2)
     end
 
-    test "stereo is folded to mono, because a voice is synthesised in mono" do
+    test "stereo is folded to mono, because a voice is synthesized in mono" do
       mono = tone()
       stereo = Mixer.pan(mono, 0.0, 2)
 
@@ -116,7 +116,7 @@ defmodule TuningFork.SampleTest do
   end
 
   describe "reading it" do
-    test "between two frames is the curve through their neighbours, and a line where the neighbours lie on it" do
+    test "between two frames is the curve through their neighbors, and a line where the neighbors lie on it" do
       pcm = for v <- [0, 1000], into: <<>>, do: <<v::16-signed-little>>
       s = Sample.from_pcm(pcm, rate: @rate)
 
@@ -263,7 +263,7 @@ defmodule TuningFork.SampleTest do
   end
 
   describe "in a score" do
-    test "a sample sits alongside a synthesised note" do
+    test "a sample sits alongside a synthesized note" do
       s = sample()
 
       score =

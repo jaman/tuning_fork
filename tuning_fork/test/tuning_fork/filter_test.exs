@@ -109,7 +109,7 @@ defmodule TuningFork.FilterTest do
       assert Filter.new(kind: :bandpass, model: :ladder).model == :svf
     end
 
-    test "resonance changes the colour and not the volume" do
+    test "resonance changes the color and not the volume" do
       levels = for q <- [0.0, 4.0, 9.0, 20.0, 62.0], do: rms(through(Filter.new(hz: 440, q: q)))
 
       assert Enum.max(levels) / Enum.min(levels) < 2.5,

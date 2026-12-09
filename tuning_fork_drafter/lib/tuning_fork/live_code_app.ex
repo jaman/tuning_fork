@@ -423,7 +423,7 @@ defmodule TuningFork.LiveCodeApp do
     slot = Enum.at(state.slots, index)
     here? = index == state.slot
 
-    [label(line(slot, index, here?, state.cycle), style: %{fg: colour(slot, here?)})] ++
+    [label(line(slot, index, here?, state.cycle), style: %{fg: color(slot, here?)})] ++
       drawing(state, slot, index, state.cycle) ++ error_row(slot)
   end
 
@@ -621,8 +621,8 @@ defmodule TuningFork.LiveCodeApp do
     if caret != nil and caret >= length(characters), do: marked <> "▏", else: marked
   end
 
-  defp colour(slot, true), do: if(slot.error, do: :red, else: :white)
-  defp colour(slot, false), do: if(live?(slot), do: :green, else: :bright_black)
+  defp color(slot, true), do: if(slot.error, do: :red, else: :white)
+  defp color(slot, false), do: if(live?(slot), do: :green, else: :bright_black)
 
   defp error_row(%{error: nil}), do: []
   defp error_row(%{error: error}), do: [label("    " <> error, style: %{fg: :red})]
@@ -735,12 +735,12 @@ defmodule TuningFork.LiveCodeApp do
   end
 
   defp help_rows do
-    Enum.map(reference(), fn line -> label(line, style: %{fg: colour_of(line)}) end)
+    Enum.map(reference(), fn line -> label(line, style: %{fg: color_of(line)}) end)
   end
 
-  defp colour_of(""), do: :bright_black
-  defp colour_of("  " <> _rest), do: :white
-  defp colour_of(_heading), do: :cyan
+  defp color_of(""), do: :bright_black
+  defp color_of("  " <> _rest), do: :white
+  defp color_of(_heading), do: :cyan
 
   @doc """
   One cycle of a slot drawn as columns, with the playhead where `cycle` has reached.

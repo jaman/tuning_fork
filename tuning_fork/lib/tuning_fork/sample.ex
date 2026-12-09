@@ -48,7 +48,7 @@ defmodule TuningFork.Sample do
   @doc """
   A sample from PCM already in memory.
 
-  Stereo input is folded to mono, since a voice is synthesised in mono and panned afterwards.
+  Stereo input is folded to mono, since a voice is synthesized in mono and panned afterwards.
   More than two channels raises `ArgumentError`.
 
   ## Options
@@ -149,7 +149,7 @@ defmodule TuningFork.Sample do
   @doc """
   The value at a fractional frame position in the recording, from -1.0 to 1.0.
 
-  Cubic Hermite interpolation through the two frames either side and their neighbours. A
+  Cubic Hermite interpolation through the two frames either side and their neighbors. A
   position before the start or past the end is 0.0 rather than a wrap, unless the recording
   has a loop, which `looped/2` brings it back inside.
   """

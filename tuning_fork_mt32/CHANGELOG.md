@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+* Documentation and messages use American spelling: color, center, gray, license,
+  behavior and the -ize words.
+
 ## [0.1.14]
 
 ### Breaking changes

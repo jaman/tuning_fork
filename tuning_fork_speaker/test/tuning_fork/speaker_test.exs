@@ -39,7 +39,7 @@ defmodule TuningFork.SpeakerTest do
 
   describe "the sink" do
     @tag :device
-    test "opens through the behaviour the stage uses", context do
+    test "opens through the behavior the stage uses", context do
       unless context[:skip] do
         assert {:ok, state} = Sink.Speaker.open(rate: 44_100, channels: 2)
         assert state.channels == 2

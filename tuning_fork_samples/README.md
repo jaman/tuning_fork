@@ -78,7 +78,7 @@ is silent for that hit and plays from the next; `TuningFork.Samples.prefetch/0` 
 about to play. `TuningFork.Samples.source/1` points the package at another directory of
 `<name>.flac` files, local or on the web, for a machine without access to GitHub.
 
-## Licence
+## License
 
 Every recording is under Creative Commons Zero. `priv/SOURCES.md` is Sonic Pi's own list of
 where each came from on freesound.org, and of the sets donated by Uwe Zahn (Arovane) and

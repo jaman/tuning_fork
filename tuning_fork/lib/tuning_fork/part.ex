@@ -45,7 +45,7 @@ defmodule TuningFork.Part do
       note; default `nil`, in which case `TuningFork.Voice.new/1` is used per note
     * `:bpm` — its tempo, default 120
     * `:gain` — a level over everything in it, default 1.0
-    * `:pan` — where it sits, `-1.0` hard left to `1.0` hard right, default 0.0 centred
+    * `:pan` — where it sits, `-1.0` hard left to `1.0` hard right, default 0.0 centered
     * `:fx` — effects applied to this part alone, as `[echo: [...], reverb: [...]]`, default
       none
     * `:seed` — seeds the part's own random generator, default 1

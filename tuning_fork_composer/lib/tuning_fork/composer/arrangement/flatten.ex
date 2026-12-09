@@ -54,22 +54,22 @@ defmodule TuningFork.Composer.Arrangement.Flatten do
   end
 
   defp clip_with_notes(%Clip{kind: kind} = clip, arrangement) when kind in [:steps, :pattern] do
-    start = Clip.start(clip, arrangement.metre)
+    start = Clip.start(clip, arrangement.meter)
 
-    with {:ok, notes} <- Clip.notes(clip, arrangement.metre) do
+    with {:ok, notes} <- Clip.notes(clip, arrangement.meter) do
       {:ok, as_notes(clip, Enum.map(notes, &%{&1 | beat: &1.beat - start}))}
     end
   end
 
   defp clip_with_notes(%Clip{kind: :strudel} = clip, arrangement) do
     with {:ok, pattern} <- Strudel.pattern(clip.strudel) do
-      cycles = clip.beats / arrangement.metre
+      cycles = clip.beats / arrangement.meter
 
       notes =
         pattern
         |> Pattern.query({0.0, cycles})
         |> Enum.filter(&starts_within?(&1, cycles))
-        |> Enum.map(&event_note(&1, arrangement.metre, clip.beats))
+        |> Enum.map(&event_note(&1, arrangement.meter, clip.beats))
         |> Enum.reject(&is_nil/1)
         |> Enum.sort_by(& &1.beat)
 
@@ -95,8 +95,8 @@ defmodule TuningFork.Composer.Arrangement.Flatten do
 
   defp starts_within?(_event, _cycles), do: false
 
-  defp event_note(%{whole: {from, to}, value: value}, metre, beats) do
-    beat = from * metre
+  defp event_note(%{whole: {from, to}, value: value}, meter, beats) do
+    beat = from * meter
     sound = sound(value)
 
     case pitch(value) do
@@ -107,14 +107,14 @@ defmodule TuningFork.Composer.Arrangement.Flatten do
         %{
           beat: beat,
           pitch: pitch,
-          length: min((to - from) * metre, beats - beat),
+          length: min((to - from) * meter, beats - beat),
           velocity: velocity(value),
           sound: sound
         }
     end
   end
 
-  defp event_note(_event, _metre, _beats), do: nil
+  defp event_note(_event, _meter, _beats), do: nil
 
   defp sound(%{s: sound}) when is_binary(sound) and sound != "", do: sound
   defp sound(%{sound: sound}) when is_binary(sound) and sound != "", do: sound

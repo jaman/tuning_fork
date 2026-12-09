@@ -244,7 +244,7 @@ A step sequencer in a terminal, drawn with Drafter over
 `TuningFork.Composer` (tuning_fork_composer).
 
 **For composing by ear and by eye rather than by writing code.** Notes go on the grid with the
-arrows, the mouse and the space bar; nothing is typed and nothing has to be learnt about
+arrows, the mouse and the space bar; nothing is typed and nothing has to be learned about
 patterns, cycles or the DSL. `w` writes the tune out as ordinary source if you ever want it in
 code, but you never have to.
 

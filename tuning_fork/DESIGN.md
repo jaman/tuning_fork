@@ -2,7 +2,7 @@
 
 How the library is put together and why each module behaves as it does. The `@moduledoc` and
 `@doc` in `lib/` say what each function does and how to call it; this document holds the
-design behind them, organised by module.
+design behind them, organized by module.
 
 ## TuningFork
 
@@ -21,7 +21,7 @@ exporting `open/1`, `write/2` and `close/1` is a sink:
 
 `TuningFork.Score.render/3` returns PCM without opening a device.
 
-Output is stereo unless a `:channels` of 1 says otherwise. Voices are synthesised in mono and
+Output is stereo unless a `:channels` of 1 says otherwise. Voices are synthesized in mono and
 panned where they are placed.
 
 `TuningFork.available?/0` is false where `tuning_fork_speaker` is not installed or its device
@@ -80,7 +80,7 @@ of `2.0` is an octave up on whatever note it is used with.
 Reading before the first breakpoint or after the last gives that breakpoint's value, so a curve
 never has to state what happens outside its own range.
 
-`simplify/2` drops interior points one at a time, each time whichever point its two neighbours
+`simplify/2` drops interior points one at a time, each time whichever point its two neighbors
 already predict most closely, so peaks survive and points sitting on a straight line do not. It
 keeps at least two breakpoints: a curve of one point is a value that does not move, which is
 `hold/1`, not something thinning can arrive at.
@@ -236,7 +236,7 @@ performance's hundreds of distinct lengths into tens. `nil` turns it off and is 
 
 `encode/2` writes format 0: one track, 480 ticks a beat. A note becomes a note on and a note
 off, the gap between them being how long the voice sounds; a voice's pitch becomes the
-nearest semitone and its gain becomes velocity. What a synthesised voice is does not survive:
+nearest semitone and its gain becomes velocity. What a synthesized voice is does not survive:
 a MIDI file carries notes, not instruments. Reading one back gives the notes, and `to_score/2`
 is where the sounds are named again.
 
@@ -249,19 +249,19 @@ length of the longest.
 
 A sample is one 16-bit number. A frame is one sample per channel, so in stereo a frame is two
 samples and four bytes. `mix/2`, `scale/2`, `loudness/1`, `peak/1`, `clipped/1` and
-`normalise/3` work a sample at a time and take no channel count. `silence/2`, `take/3`,
+`normalize/3` work a sample at a time and take no channel count. `silence/2`, `take/3`,
 `mix_at/4` and `pan/3` measure in frames and take one, defaulting to 2.
 
 `fold/3` is what closes a rendered loop without a join: a note or a reverb tail still sounding
 at the end is heard at the beginning of the next time round.
 
 `pan/3` is constant power: the two channels are the cosine and sine of the same angle, so a
-centred sound sits about 3 dB below its mono render and a pan sweep does not dip in the
+centered sound sits about 3 dB below its mono render and a pan sweep does not dip in the
 middle.
 
 Mixing sums and then clamps, and the clamp leaves no other trace: a mix that ran over comes
 back merely loud. More than a handful of samples counted by `clipped/1` means the parts need
-less gain before rendering; normalising afterwards scales the flattened peaks down rather than
+less gain before rendering; normalizing afterwards scales the flattened peaks down rather than
 restoring them. `soft_clip/2` bends loud samples towards full scale instead, so a mix that ran
 over comes back loud rather than square; a lower threshold rounds more of the signal and
 sounds more compressed, and 1.0 is the hard clamp `mix/1` already does.
@@ -319,7 +319,7 @@ one on a shared port cannot take the reader down.
 
 ## TuningFork.Osc.Out
 
-Each note becomes one message when its moment arrives. Nothing is synthesised here: whatever
+Each note becomes one message when its moment arrives. Nothing is synthesized here: whatever
 is listening makes the sound. The default is `/play` with the frequency in hertz, the gain,
 how long the note sounds in seconds, and the pan:
 
@@ -358,7 +358,7 @@ and does not disturb the state, so a pattern that asks for no room costs nothing
 goes through a left and a right room; mono through the left.
 
 Each delay line is a `:queue`: the oldest sample comes off the front and the new one goes on
-the back, amortised constant time with no copying, where a functional array copies part of
+the back, amortized constant time with no copying, where a functional array copies part of
 its tree on every write. The state stays a value — two players never share a room — and the
 output is sample-for-sample what it was.
 
@@ -424,7 +424,7 @@ once. A zero-width span samples continuous patterns and reports nothing discrete
 | --- | --- |
 | `pure/1`, `silence/0`, `run/1`, `binary/1` | one value a cycle, nothing, counting, bits |
 | `fastcat/1`, `slowcat/1`, `stack/1` | in a cycle, a cycle each, all at once |
-| `arrange/1`, `polymeter/2` | cycles each in turn, several metres at once |
+| `arrange/1`, `polymeter/2` | cycles each in turn, several meters at once |
 | `fast/2`, `slow/2`, `shift/2`, `rev/1`, `palindrome/1` | move it about |
 | `zoom/3`, `linger/2`, `ribbon/3`, `clip/2` | play a part of it, or hold it |
 | `iter/2`, `iter_back/2`, `swing/2`, `swing_by/3` | shift it on as it goes |
@@ -638,7 +638,7 @@ under it.
 
 ### Banks and General MIDI names
 
-`bank/2` with a name from `TuningFork.Kit.banks/0` adjusts the synthesised kit; any other
+`bank/2` with a name from `TuningFork.Kit.banks/0` adjusts the synthesized kit; any other
 name goes in front of each sound with an underscore, so `s("bd sd") |> bank("crate")` plays
 `crate_bd` and `crate_sd` from `TuningFork.Sample.Bank`. A sound `gm_*` from
 `TuningFork.Gm.Names` plays the General MIDI program it names on a `TuningFork.Gm` voice, at
@@ -813,7 +813,7 @@ usually there. Offline rendering keeps waiting, since a file is worth a pause th
 ### Buses
 
 Each voice carries its route, `{orbit, room}`. Each orbit is mixed on its own — every voice
-dry, plus the room fed by each voice at its own `room` amount — levelled on its own, and only
+dry, plus the room fed by each voice at its own `room` amount — leveled on its own, and only
 then summed. That is what makes a bus a bus: the drums can be dry while the lead swims.
 
 A bus setting (`room`, `roomsize`, `postgain`, `xfade`, `compressor`) belongs to the bus
@@ -881,7 +881,7 @@ runs past the end is wrapped back to the start, so the loop point is inaudible. 
 rendered on its own so its effects reach nothing else, and whatever those effects add past the
 end is folded back over the start.
 
-Notes are synthesised in mono and panned as they are placed, so two notes differing only in
+Notes are synthesized in mono and panned as they are placed, so two notes differing only in
 gain or pan share one render.
 
 A score runs at one tempo at a time. Parts at genuinely different rates at the same moment
@@ -899,7 +899,7 @@ a terminal, cells in a notebook or fields on a page, so it lives here rather tha
 them.
 
 A row is any map with a `:source`. `checked/1` also writes an `:error`. Anything else on the
-map is left alone, so a front end can keep its own things there: a cursor, a colour, a widget
+map is left alone, so a front end can keep its own things there: a cursor, a color, a widget
 id.
 
 A row is off when it is empty or begins with one of `--`, `//` or `_`. An off row is not
@@ -928,7 +928,7 @@ looks for method chains and `$:` labels and no `|>` — are given whole to
 strudel.cc plays without being rewritten. The chains it gives carry the line span of the
 statement they came from, so an error still hangs on the line and a picture still draws
 under the last one. A piece that will not translate becomes one chain on the line of the
-fault whose source is the whole text; `fault/1` recognises that as Strudel and reports the
+fault whose source is the whole text; `fault/1` recognizes that as Strudel and reports the
 translator's message rather than the Elixir parser's. `tempo/1` reads `setcps` from a
 Strudel piece and `nil` from anything else, so a front end can take the tempo the piece
 asks for and otherwise keep its own.
@@ -955,7 +955,7 @@ note lands and dies away until the next one. The beat is visible without the pic
 to scroll, and a row between notes settles on one picture instead of being redrawn.
 
 `fade/2` never falls quite to nothing, so a quiet row stays faintly visible rather than
-blinking out. It is quantised to a fixed number of steps, so a trace that is not changing is
+blinking out. It is quantized to a fixed number of steps, so a trace that is not changing is
 identical rather than merely close, which lets a front end skip redrawing it. `struck/2` gives
 the playhead itself when nothing has started yet, so an empty row is measured from the
 playhead rather than from nowhere.
@@ -970,7 +970,7 @@ highlight there and then moves it out to where that string sits in the line.
 A sink is opened once, written to in chunks, and closed. `TuningFork.Sink.Silent`,
 `TuningFork.Sink.Collect` and `TuningFork.Sink.Buffer` ship with the library;
 `TuningFork.Sink.Speaker` comes from the separate `tuning_fork_speaker` package. Any module
-implementing the behaviour is a sink.
+implementing the behavior is a sink.
 
 `write/2` must not block the caller for longer than the audio it is given represents, or
 playback falls behind. `TuningFork.Stage` passes `:rate` and `:channels` to `open/1`, so a sink
@@ -1143,7 +1143,7 @@ fresh one. `clear/0` empties both tables.
 ## TuningFork.Voice
 
 A voice is a waveform at a pitch, shaped by an envelope, optionally swept in pitch and
-filtered. It is always synthesised in mono, whatever the output is: `render/2` gives that mono
+filtered. It is always synthesized in mono, whatever the output is: `render/2` gives that mono
 buffer, which is the same for a note wherever it ends up sitting, and `render/3` places it for
 a given channel count.
 
@@ -1195,7 +1195,7 @@ different things.
 
 A vowel is not a pitch but a pattern of resonances: the mouth has peaks at three frequencies,
 and which three decides which vowel is heard however high or low the voice. Passing a sound
-through bandpass filters at those frequencies makes it speak. `TuningFork.Filter` normalises a
+through bandpass filters at those frequencies makes it speak. `TuningFork.Filter` normalizes a
 resonant bandpass by its own q, which is right for a filter asked for on its own and wrong for
 a formant, where the peak is the point, so the formant sum is multiplied back up.
 
@@ -1204,7 +1204,7 @@ a formant, where the peak is the point, so the formant sum is multiplied back up
 The phaser is four one-pole allpasses in series, their corner swept by an LFO. An allpass
 leaves the loudness alone and only moves the phase, so it is inaudible until it is added back
 to the dry signal; where the two disagree they cancel, and the notches that makes travel with
-the sweep. That travelling is the whole sound.
+the sweep. That traveling is the whole sound.
 
 ### Crush, coarse and distort
 
@@ -1216,7 +1216,7 @@ turning it up dirties the sound rather than simply making it louder.
 
 ## TuningFork.Voice.Live
 
-`TuningFork.Voice.render/2` synthesises a whole note at once. A live voice is the same
+`TuningFork.Voice.render/2` synthesizes a whole note at once. A live voice is the same
 arithmetic stopped at the end of a block instead. `advance/2` hands back that block and a voice
 that remembers where it got to, so the next block carries on from the same phase, filter state
 and noise seed, and the voice can be changed in between.
@@ -1285,7 +1285,7 @@ guessed.
 
 ## TuningFork.Kit
 
-Levels follow superdough's: a recording plays at 1.0, a synthesised note and a soundfont note
+Levels follow superdough's: a recording plays at 1.0, a synthesized note and a soundfont note
 at 0.3, so a Strudel piece balances here as it does there. A sound named after a waveform —
 `sine`, `sawtooth`/`saw`, `square`, `triangle`/`tri`, `white`/`pink`/`brown` — is that raw
 oscillator with no filter, as Strudel's synths are; `TuningFork.Strudel` puts `s("triangle")`
@@ -1296,7 +1296,7 @@ this library's own rows keeps the filtered saw.
 their aliases), a drum name with an index (`bd:2` — the index detunes it), a note name (`c4`
 `fs3` `eb5`), a whole number as a MIDI note, a float as hertz, a `TuningFork.Voice` as
 itself, a `TuningFork.Sample.Bank` name as a voice carrying the recording, and a map. Anything
-else is `nil`, which a player takes as silence. A synthesised drum wins over a bank sample of
+else is `nil`, which a player takes as silence. A synthesized drum wins over a bank sample of
 the same name.
 
 A map carries a sound and what to change about it: `:sound`, `:note` or `:degree` say what to
@@ -1311,7 +1311,7 @@ change how long it sounds. Frequency modulation puts its sidebands well above th
 filter a pitched voice comes with sits just above it, so a voice asked for FM and not for a
 cutoff has its filter opened up to 12 kHz.
 
-Banks are sets of adjustments to the synthesised drums — how much longer they ring, how much
+Banks are sets of adjustments to the synthesized drums — how much longer they ring, how much
 the low ones are detuned, how bright the rest are — under the names Strudel uses
 (`RolandTR808`, `RolandTR909` and so on). A name the kit does not know changes nothing.
 
@@ -1332,7 +1332,7 @@ walks a reversed sample list so the last `order` samples are always at its head.
 
 A sample is mono 16-bit PCM with the rate it was recorded at. On a voice it becomes an
 ordinary voice: envelope, filters, pan, modulation curves and every effect apply as they do
-to an oscillator, and it sits in a part alongside synthesised notes.
+to an oscillator, and it sits in a part alongside synthesized notes.
 
 Pitch is speed: the recording is resampled, so a note an octave up is half as long. `:root`
 says what pitch the recording is, and a voice asking for another is read faster or slower by
@@ -1370,7 +1370,7 @@ C2 (MIDI 36), which is where Strudel puts an unpitched sample.
 `n("0 1").s("hh")` is `hh:0 hh:1` — unless a `scale` or a `note` is on the event, in which
 case it is a degree as it is for a synth.
 
-The bank comes before the synthesised drum kit: a `bd` registered from a sample set is what
+The bank comes before the synthesized drum kit: a `bd` registered from a sample set is what
 `s("bd")` plays, and the kit's own `bd` only sounds while no recording of that name is
 registered. `prefetch/1` starts fetching every file of a name in the background; the
 `TuningFork.Pattern.Player` calls it, through `TuningFork.Kit.prefetch/1`, for every sound
@@ -1417,7 +1417,7 @@ range covers it, as Strudel's `findZone` does. `sample/3` with `wait: false` sta
 in the background and answers `:loading`, so a stage never waits on a font; `prefetch/1`
 does the same without asking for a note. Fonts that will not decode load with the zones
 that did, and a note no zone covers is `:error`, which `TuningFork.Kit` turns into a
-synthesised voice.
+synthesized voice.
 
 `TuningFork.Gm.Fonts` is the list of font files behind each name, in Strudel's order, so
 `gm_epiano1:1` is the second file as it is there. The voice a font plays through has
@@ -1579,7 +1579,7 @@ environment `:strudel_defaults` set to `false` turns it off, which the test suit
 
 ### What becomes a row
 
-A `$:`-labelled statement is a row and `_$:` a silent one; a piece with no labels plays its
+A `$:`-labeled statement is a row and `_$:` a silent one; a piece with no labels plays its
 last expression. A `stack`, `cat`, `seq` or other list word at the top of a row is split
 into one chain per voice, and the methods called on the stack are appended to every
 voice's chain, so `stack(a, b).room(.3)` is `a |> room(0.3)` and `b |> room(0.3)`; nested
@@ -1588,7 +1588,7 @@ them, which is what lets one `chords` pattern feed three voices. `setcps` and `s
 are reported in the meta rather than emitted, `samples(...)` is loaded through
 `TuningFork.Sample.Set` on the way through, and `hush()` and `await` are skipped.
 
-### How a call is spelt
+### How a call is spelled
 
 A method chain is a pipeline: `s("bd").gain(.5)` is `s("bd") |> gain(0.5)`. A string with a
 method called on it is `mini("…")` first. A bare transformer in argument position —

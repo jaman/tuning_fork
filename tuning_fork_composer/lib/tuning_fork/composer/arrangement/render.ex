@@ -135,16 +135,16 @@ defmodule TuningFork.Composer.Arrangement.Render do
     |> Enum.reduce_while({:ok, silence}, fn clip, {:ok, base} ->
       case clip_pcm(arrangement, clip, settings) do
         {:ok, pcm} ->
-          levelled =
+          leveled =
             pcm |> Mixer.scale(Track.gain(track)) |> balance(track.pan, settings.channels)
 
           offset =
             round(
-              Clip.start(clip, arrangement.metre) * Arrangement.beat_seconds(arrangement) *
+              Clip.start(clip, arrangement.meter) * Arrangement.beat_seconds(arrangement) *
                 settings.rate
             )
 
-          {:cont, {:ok, wrap_into(base, levelled, offset, settings.channels)}}
+          {:cont, {:ok, wrap_into(base, leveled, offset, settings.channels)}}
 
         {:error, message} ->
           {:halt, {:error, "#{track.name}, the clip at bar #{clip.bar}: #{message}"}}
@@ -154,7 +154,7 @@ defmodule TuningFork.Composer.Arrangement.Render do
 
   defp clip_pcm(arrangement, %Clip{kind: :strudel} = clip, settings) do
     with {:ok, pattern} <- Strudel.pattern(clip.strudel) do
-      cps = arrangement.bpm / arrangement.metre / 60.0
+      cps = arrangement.bpm / arrangement.meter / 60.0
       frames = round(clip.beats * Arrangement.beat_seconds(arrangement) * settings.rate)
       player = Player.new(pattern, settings.rate, cps: cps)
       {body, player} = blocks(player, frames, settings.channels, <<>>)

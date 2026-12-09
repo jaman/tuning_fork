@@ -1,6 +1,6 @@
 # TuningFork
 
-Sound synthesised on the BEAM. A sound is described — a waveform, a pitch, an envelope, a
+Sound synthesized on the BEAM. A sound is described — a waveform, a pitch, an envelope, a
 filter — and a recording, when one is wanted, is a voice like any other.
 
 Pure Elixir, no dependencies. It compiles and runs anywhere the BEAM does: a slim release
@@ -140,8 +140,8 @@ pcm = TuningFork.SonicPi.render(source, 44_100, 16.0)
 that moment, and `with_fx(:reverb, [mix: 0.1], fn room -> … control(room, mix: 0.9) … end)`
 changes an effect for what comes after. `sync :name` waits for a loop to have come round with
 `cue :name` — every `live_loop` cues its own name — and until then the waiting loop stays
-silent. Sonic Pi's own example pieces run as written, with Ruby's `8.times do |i|` spelt
-`times 8, fn i -> … end` and `notes.tick` spelt `tick(notes)`.
+silent. Sonic Pi's own example pieces run as written, with Ruby's `8.times do |i|` spelled
+`times 8, fn i -> … end` and `notes.tick` spelled `tick(notes)`.
 
 ## Writing it the Strudel way
 
@@ -198,7 +198,7 @@ The words that came with it work in this library's own spelling too:
 
 Recordings in MP3, OGG or AAC — the soundfonts and the piano are MP3 — are decoded through
 `afconvert` (macOS) or `ffmpeg` when one is installed; without either, `gm_*` names fall back
-to synthesised voices and such recordings are skipped. The reverb is Freeverb, `size` in
+to synthesized voices and such recordings are skipped. The reverb is Freeverb, `size` in
 seconds as Strudel counts it.
 
 Every control takes a string as mini-notation — `room("<0 .2>")` reads 0 on one cycle and
@@ -235,13 +235,13 @@ s("kawai").note("e2 g2 a2 b2")
 ```
 
 The library carries no instruments of its own; the application registers the ones it
-plays, each with its source, its licence and who to credit, and the kit then loads a
+plays, each with its source, its license and who to credit, and the kit then loads a
 name the first time a pattern plays it:
 
 ```elixir
 TuningFork.Sfz.register("fingerbass", %{
   source: "github:freepats/electric-bass-YR/master/FingerBassYR 20190930.sfz",
-  licence: "CC0 1.0",
+  license: "CC0 1.0",
   credit: "FreePats, Yamaha RBX bass",
   what: "an electric bass, fingered"
 })
@@ -249,7 +249,7 @@ TuningFork.Sfz.register("fingerbass", %{
 s("fingerbass").note("e2 g2 a2 b2")
 ```
 
-or the same under `config :tuning_fork, sfz: %{"name" => %{source: ..., licence: ...,
+or the same under `config :tuning_fork, sfz: %{"name" => %{source: ..., license: ...,
 credit: ..., what: ...}}`. `TuningFork.Sfz.instruments/0` lists what is registered, so an
 application can print its credits. A source is a `github:user/repo/branch/path.sfz`, a
 URL or a local path; `:keys` narrows an instrument to a range. Free instruments in the
@@ -288,7 +288,7 @@ score to PCM and hand the bytes over.
 Stereo by default. A voice carries a `:pan` from `-1.0` hard left to `1.0` hard right, and a
 part carries one that its notes are measured from.
 
-Voices are synthesised in mono and panned as they are placed, because a panned sound is the
+Voices are synthesized in mono and panned as they are placed, because a panned sound is the
 same signal at two levels rather than two signals. Two notes alike but for where they sit
 share one render, so panning a repeated figure across the field costs nothing extra.
 
@@ -485,7 +485,7 @@ walks rather than playing it.
 
 ## Using it from an application
 
-A program with a frame loop — a game, a simulation, a visualiser — wants three things: fire a sound and carry on,
+A program with a frame loop — a game, a simulation, a visualizer — wants three things: fire a sound and carry on,
 have music underneath it, and turn both down. One stage, started once, does all of it.
 
 ```elixir
@@ -497,7 +497,7 @@ safe when the machine has no sound card — the stage falls back to silence and 
 
 | Call | For |
 | --- | --- |
-| `Stage.play/2` | A `Voice`, synthesised inside the stage |
+| `Stage.play/2` | A `Voice`, synthesized inside the stage |
 | `Stage.play_pcm/2` | A buffer rendered earlier — the cheapest way to fire an effect |
 | `Stage.bed/2` | Loop a buffer under everything else |
 | `Stage.bed_gain/2`, `clear_bed/1` | How loud the bed is, and stopping it |
@@ -518,7 +518,7 @@ over it and the loop point is where the buffer ends.
 
 ### Rendering once, not every time
 
-Synthesising a piece of music takes longer than a frame. `TuningFork.Cache` keeps rendered
+Synthesizing a piece of music takes longer than a frame. `TuningFork.Cache` keeps rendered
 PCM on disk, keyed by a fingerprint of the module that renders it, so editing that module is
 what invalidates it:
 
@@ -569,10 +569,10 @@ Two projects shaped this library, and it plays their music as written:
   [VCSL](https://github.com/sgossner/VCSL) by Versilian Studios, the
   [mridangam](https://github.com/yaxu/mrid) recordings and the piano from
   [dough-samples](https://github.com/felixroos/dough-samples) — are fetched from where they
-  are published, under their own licences.
+  are published, under their own licenses.
 
 An SFZ instrument an application registers with `TuningFork.Sfz` is fetched from where it
-is published, under its own licence, which the registration names.
+is published, under its own license, which the registration names.
 
 Also: [WebAudioFont](https://github.com/surikov/webaudiofont) by Sergey Surikov for the
 General MIDI soundfonts behind `gm_` sounds; Jezar at Dreampoint for Freeverb, which the

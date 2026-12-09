@@ -52,7 +52,7 @@ defmodule TuningFork.Wma.Block do
     {total_gain, bits} = total_gain(bits, 1)
     {flags, gains, bits} = noise_bands(format.noise_coding, coded, bands, bits)
     {state, bits} = exponents(state, coded, bits, bands, size_index)
-    {quantised, bits} = quantised(state, coded, flags, bands, mid_side, total_gain, bits)
+    {quantized, bits} = quantized(state, coded, flags, bands, mid_side, total_gain, bits)
 
     block = %{
       bands: bands,
@@ -62,7 +62,7 @@ defmodule TuningFork.Wma.Block do
     }
 
     {spectra, noise_index} =
-      [coded, quantised, state.exponents, flags, gains]
+      [coded, quantized, state.exponents, flags, gains]
       |> Enum.zip()
       |> Enum.map_reduce(state.noise_index, &spectrum(&1, &2, block))
 
@@ -119,7 +119,7 @@ defmodule TuningFork.Wma.Block do
 
   defp channel_exponents({_coded, old}, bits, _fresh, _bands, _size_index), do: {old, bits}
 
-  defp quantised(state, coded, flags, bands, mid_side, total_gain, bits) do
+  defp quantized(state, coded, flags, bands, mid_side, total_gain, bits) do
     format = state.format
 
     [coded, flags]
@@ -151,11 +151,11 @@ defmodule TuningFork.Wma.Block do
   defp level_bits(total_gain) when total_gain < 45, do: 10
   defp level_bits(_total_gain), do: 9
 
-  defp spectrum({false, _quantised, _exponents, _flags, _gains}, noise_index, _block),
+  defp spectrum({false, _quantized, _exponents, _flags, _gains}, noise_index, _block),
     do: {nil, noise_index}
 
-  defp spectrum({true, quantised, exponents, flags, gains}, noise_index, block) do
-    channel = %{quantised: quantised, exponents: exponents, noise_flags: flags, gains: gains}
+  defp spectrum({true, quantized, exponents, flags, gains}, noise_index, block) do
+    channel = %{quantized: quantized, exponents: exponents, noise_flags: flags, gains: gains}
     Spectrum.build(channel, block, noise_index)
   end
 end

@@ -454,7 +454,7 @@ defmodule TuningFork.StageTest do
       assert await_chunk(fn pcm -> loud?(pcm) and Enum.all?(channel(pcm, 0), &(&1 == 0)) end)
     end
 
-    test "a voice replaced under a key fades where it was placed, not centred" do
+    test "a voice replaced under a key fades where it was placed, not centered" do
       stage = start(rate: 8_000)
 
       Stage.play(stage, tone(1.0), key: :channel, pan: -1.0)

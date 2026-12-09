@@ -37,7 +37,7 @@ notes off, all sound off, so nothing is left ringing.
 
 ## TuningFork.Midi.Out
 
-Plays a `TuningFork.Score` out of a port. Nothing is synthesised: a note becomes a note-on
+Plays a `TuningFork.Score` out of a port. Nothing is synthesized: a note becomes a note-on
 and a note-off, and whatever is listening makes the sound. A voice's pitch becomes the
 nearest MIDI note, its gain becomes velocity, and how long it sounds becomes the gap between
 the two messages. A voice carries a frequency rather than a note number, so the nearest

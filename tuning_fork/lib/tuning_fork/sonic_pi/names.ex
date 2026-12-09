@@ -120,7 +120,7 @@ defmodule TuningFork.SonicPi.Names do
   def midi(name) when is_atom(name), do: name |> Atom.to_string() |> midi()
 
   def midi(name) when is_binary(name) do
-    Notes.semitone(normalise(name))
+    Notes.semitone(normalize(name))
   end
 
   @doc "`midi/1`, moved to octave `octave` when one is given."
@@ -242,7 +242,7 @@ defmodule TuningFork.SonicPi.Names do
   defp to_atom(name) when is_atom(name), do: name
   defp to_atom(name) when is_binary(name), do: String.to_atom(name)
 
-  defp normalise(name) do
+  defp normalize(name) do
     lowered = String.downcase(name)
 
     if String.match?(lowered, ~r/\d$/), do: lowered, else: lowered <> "4"

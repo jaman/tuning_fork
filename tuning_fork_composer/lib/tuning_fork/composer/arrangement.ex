@@ -23,7 +23,7 @@ defmodule TuningFork.Composer.Arrangement do
 
       Bake.bake(arrangement, "priv/music/river")
 
-  `metre` is beats to a bar. `kit` is `:synth`, or a drum machine's name for its recordings
+  `meter` is beats to a bar. `kit` is `:synth`, or a drum machine's name for its recordings
   and the General MIDI soundfonts, as `TuningFork.Composer` takes it. `gain` is the level the
   instruments are made at. `reverb` is how long the reverb that tracks send to rings, `0.0`
   to `1.0`. `bars` is the song's length; left `nil`, it runs to the end of the last clip or
@@ -45,7 +45,7 @@ defmodule TuningFork.Composer.Arrangement do
   @type t :: %__MODULE__{
           name: String.t(),
           bpm: float(),
-          metre: pos_integer(),
+          meter: pos_integer(),
           key: map() | nil,
           kit: :synth | String.t(),
           gain: float(),
@@ -59,7 +59,7 @@ defmodule TuningFork.Composer.Arrangement do
 
   defstruct name: "song",
             bpm: 120.0,
-            metre: 4,
+            meter: 4,
             key: nil,
             kit: :synth,
             gain: 0.5,
@@ -85,7 +85,7 @@ defmodule TuningFork.Composer.Arrangement do
     clip_ends =
       for track <- arrangement.tracks,
           clip <- track.clips,
-          do: Clip.finish(clip, arrangement.metre) / arrangement.metre
+          do: Clip.finish(clip, arrangement.meter) / arrangement.meter
 
     section_ends = for section <- arrangement.sections, do: section.bar - 1 + section.bars
 
@@ -94,7 +94,7 @@ defmodule TuningFork.Composer.Arrangement do
 
   @doc "How many beats the song runs."
   @spec beats(t()) :: float()
-  def beats(%__MODULE__{} = arrangement), do: bars(arrangement) * arrangement.metre * 1.0
+  def beats(%__MODULE__{} = arrangement), do: bars(arrangement) * arrangement.meter * 1.0
 
   @doc "How long one beat lasts, in seconds."
   @spec beat_seconds(t()) :: float()
@@ -107,7 +107,7 @@ defmodule TuningFork.Composer.Arrangement do
   @doc "The second of the song a bar (from 1) and a beat within it (from 0) fall on."
   @spec at(t(), pos_integer(), number()) :: float()
   def at(%__MODULE__{} = arrangement, bar, beat \\ 0.0),
-    do: ((bar - 1) * arrangement.metre + beat) * beat_seconds(arrangement)
+    do: ((bar - 1) * arrangement.meter + beat) * beat_seconds(arrangement)
 
   @doc """
   The sections in the order they play, each with the second it starts and ends on.
@@ -184,10 +184,10 @@ defmodule TuningFork.Composer.Arrangement do
   naming the clip whose steps or pattern do not read.
   """
   @spec notes(t(), Track.t()) :: {:ok, [Clip.note()]} | {:error, String.t()}
-  def notes(%__MODULE__{metre: metre}, %Track{} = track) do
+  def notes(%__MODULE__{meter: meter}, %Track{} = track) do
     track.clips
     |> Enum.reduce_while({:ok, []}, fn clip, {:ok, acc} ->
-      case Clip.notes(clip, metre) do
+      case Clip.notes(clip, meter) do
         {:ok, notes} ->
           {:cont, {:ok, acc ++ notes}}
 

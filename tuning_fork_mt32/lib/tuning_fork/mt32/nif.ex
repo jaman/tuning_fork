@@ -41,7 +41,7 @@ defmodule TuningFork.Mt32.Nif do
   Start a synth from the contents of a control ROM and a PCM ROM, rendering at `rate`.
 
   Returns the synth and the rate it actually renders at. Fails with `{:rom_rejected, :control
-  | :pcm}` when Munt does not recognise a ROM, and `{:open_failed, code}` with Munt's return
+  | :pcm}` when Munt does not recognize a ROM, and `{:open_failed, code}` with Munt's return
   code when the synth does not start.
   """
   @spec open(library(), binary(), binary(), pos_integer()) ::

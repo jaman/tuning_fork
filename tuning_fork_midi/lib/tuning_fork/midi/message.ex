@@ -139,7 +139,7 @@ defmodule TuningFork.Midi.Message do
   def program(number, opts \\ []), do: <<0xC0 ||| wire(opts), seven(number)>>
 
   @doc """
-  Bend, from `-1.0` down to `1.0` up. `0.0` is centre.
+  Bend, from `-1.0` down to `1.0` up. `0.0` is center.
 
       iex> TuningFork.Midi.Message.bend(0.0)
       <<0xE0, 0, 64>>

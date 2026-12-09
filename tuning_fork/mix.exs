@@ -11,7 +11,7 @@ defmodule TuningFork.MixProject do
       elixir: "~> 1.19",
       elixirc_options: [warnings_as_errors: true],
       description:
-        "Sound synthesised on the BEAM: voices, scores, live patterns and loops, pure Elixir.",
+        "Sound synthesized on the BEAM: voices, scores, live patterns and loops, pure Elixir.",
       start_permanent: Mix.env() == :prod,
       elixirc_paths: elixirc_paths(Mix.env()),
       deps: deps(),

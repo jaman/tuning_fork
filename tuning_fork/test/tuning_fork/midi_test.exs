@@ -177,7 +177,7 @@ defmodule TuningFork.MidiTest do
       assert second.beat == 2.0
     end
 
-    test "sysex is kept whole and aftertouch skipped without desynchronising what follows" do
+    test "sysex is kept whole and aftertouch skipped without desynchronizing what follows" do
       midi =
         file([
           [
@@ -729,7 +729,7 @@ defmodule TuningFork.MidiTest do
     end
   end
 
-  describe "quantising note lengths" do
+  describe "quantizing note lengths" do
     test "lengths land on the grid, so a performance does not defeat the score's cache" do
       lengths =
         for ticks <- [471, 478, 483, 490] do
@@ -741,7 +741,7 @@ defmodule TuningFork.MidiTest do
         end
 
       assert length(Enum.uniq(lengths)) == 1,
-             "four nearly-equal lengths should quantise to one render"
+             "four nearly-equal lengths should quantize to one render"
     end
 
     test "turning it off keeps every length distinct" do

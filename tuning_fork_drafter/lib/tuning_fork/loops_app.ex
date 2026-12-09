@@ -266,7 +266,7 @@ defmodule TuningFork.LoopsApp do
   defp source_rows(loop, here?) do
     loop
     |> source_lines(here?)
-    |> Enum.map(&label(&1, style: %{fg: colour(loop, here?)}))
+    |> Enum.map(&label(&1, style: %{fg: color(loop, here?)}))
   end
 
   @doc """
@@ -327,8 +327,8 @@ defmodule TuningFork.LoopsApp do
     end
   end
 
-  defp colour(loop, true), do: if(loop.error, do: :red, else: :white)
-  defp colour(loop, false), do: if(Session.live?(loop), do: :green, else: :bright_black)
+  defp color(loop, true), do: if(loop.error, do: :red, else: :white)
+  defp color(loop, false), do: if(Session.live?(loop), do: :green, else: :bright_black)
 
   defp error_row(%{error: nil}), do: []
   defp error_row(loop), do: [label(indent(loop) <> loop.error, style: %{fg: :red})]
@@ -593,12 +593,12 @@ defmodule TuningFork.LoopsApp do
   end
 
   defp help_rows do
-    Enum.map(reference(), fn line -> label(line, style: %{fg: colour_of(line)}) end)
+    Enum.map(reference(), fn line -> label(line, style: %{fg: color_of(line)}) end)
   end
 
-  defp colour_of(""), do: :bright_black
-  defp colour_of("  " <> _rest), do: :white
-  defp colour_of(_heading), do: :cyan
+  defp color_of(""), do: :bright_black
+  defp color_of("  " <> _rest), do: :white
+  defp color_of(_heading), do: :cyan
 
   defp toggle(%{playing: true} = state) do
     if state.stage do

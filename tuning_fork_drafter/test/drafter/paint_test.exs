@@ -45,7 +45,7 @@ defmodule TuningFork.Drafter.PaintTest do
       refute any_lit?(short, 70)
     end
 
-    test "a note is drawn shorter than its span, so neighbours do not merge" do
+    test "a note is drawn shorter than its span, so neighbors do not merge" do
       roll = Paint.pianoroll([{0.0, 0.5, 60}], 0.9, width: 200, height: 40, grid: false)
 
       assert any_lit?(roll, 40)

@@ -166,7 +166,7 @@ defmodule TuningFork.Fx.LiveTest do
   end
 
   describe "pan and panslicer" do
-    test "pan moves a centred signal to one side" do
+    test "pan moves a centered signal to one side" do
       pcm = stereo(tone(440.0))
       out = run([pan: [pan: 1.0]], pcm, 2)
 

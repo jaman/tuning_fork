@@ -1,6 +1,6 @@
 # TuningFork
 
-Sound synthesised on the BEAM. This repository holds the `tuning_fork` library and the
+Sound synthesized on the BEAM. This repository holds the `tuning_fork` library and the
 packages around it, each published to hex.pm on its own.
 
 | Package | What | Hex |
@@ -45,14 +45,14 @@ Two projects shaped this library, and it plays their music as written:
   [VCSL](https://github.com/sgossner/VCSL) by Versilian Studios, the
   [mridangam](https://github.com/yaxu/mrid) recordings and the piano from
   [dough-samples](https://github.com/felixroos/dough-samples) — are fetched from where they
-  are published, under their own licences.
+  are published, under their own licenses.
 
 Also: [WebAudioFont](https://github.com/surikov/webaudiofont) by Sergey Surikov for the
 General MIDI soundfonts behind `gm_` sounds; Jezar at Dreampoint for Freeverb, which the
 reverb is; [miniaudio](https://miniaud.io) by David Reid in `tuning_fork_speaker` and
 [minimidio](https://github.com/octetta/minimidio) by Joseph Stewart in `tuning_fork_midi`.
 
-## Licence
+## License
 
 MIT, see [LICENSE](LICENSE). Sonic Pi's recordings are CC0; the soundfonts and sample sets
-fetched for Strudel pieces carry their own licences, listed where they are hosted.
+fetched for Strudel pieces carry their own licenses, listed where they are hosted.

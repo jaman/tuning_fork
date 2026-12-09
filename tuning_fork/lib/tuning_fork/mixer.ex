@@ -118,12 +118,12 @@ defmodule TuningFork.Mixer do
   @doc """
   Place a mono buffer in the stereo field, from `-1.0` hard left to `1.0` hard right.
 
-  `pan` outside that range is clamped to it. Panning is constant power, so a centred sound
+  `pan` outside that range is clamped to it. Panning is constant power, so a centered sound
   sits about 3 dB below its mono render. A `channels` of 1 returns the buffer unchanged.
   """
   @spec pan(binary(), float(), pos_integer()) :: binary()
   def pan(mono, _pan, 1), do: mono
-  def pan(mono, pan, _channels) when pan == 0.0, do: centre(mono)
+  def pan(mono, pan, _channels) when pan == 0.0, do: center(mono)
 
   def pan(mono, pan, _channels) do
     angle = (min(max(pan, -1.0), 1.0) + 1.0) * :math.pi() / 4.0
@@ -184,8 +184,8 @@ defmodule TuningFork.Mixer do
   defp between(from, to, progress), do: from + (to - from) * progress
 
   @doc "Copy a mono buffer to both channels, at the same constant-power level as `pan/3`."
-  @spec centre(binary()) :: binary()
-  def centre(mono) do
+  @spec center(binary()) :: binary()
+  def center(mono) do
     level = :math.sqrt(0.5)
 
     for <<sample::16-signed-little <- mono>>, into: <<>> do
@@ -222,8 +222,8 @@ defmodule TuningFork.Mixer do
   scale, default 0.85, which means a very quiet buffer may come back below `target`. A silent
   buffer is returned unchanged.
   """
-  @spec normalise(binary(), number(), keyword()) :: binary()
-  def normalise(pcm, target, opts \\ []) do
+  @spec normalize(binary(), number(), keyword()) :: binary()
+  def normalize(pcm, target, opts \\ []) do
     ceiling = Keyword.get(opts, :ceiling, 0.85) * @peak
 
     case loudness(pcm) do

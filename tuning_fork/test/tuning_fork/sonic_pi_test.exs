@@ -67,7 +67,7 @@ defmodule TuningFork.SonicPiTest do
       assert score.bpm == 120.0
     end
 
-    test "notes are midi numbers, names, capitalised names, strings or hertz" do
+    test "notes are midi numbers, names, capitalized names, strings or hertz" do
       {:ok, score} =
         SonicPi.run_round(fn ->
           play(60)

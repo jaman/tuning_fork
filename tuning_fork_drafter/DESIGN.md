@@ -139,7 +139,7 @@ cycles by dividing by the number of columns.
 Redrawing: paused, the screen is not redrawn at all, so there is no clock, no images and no
 flicker while typing. Playing, the pictures are rebuilt on a 60 ms tick rather than every
 frame. Building a raster means parsing every drawn row, walking its events and, for a scope,
-synthesising audio; doing that in the app's own process would sit between a keystroke and the
+synthesizing audio; doing that in the app's own process would sit between a keystroke and the
 screen and make typing lag behind the music, so `draw_elsewhere/1` does it in a spawned,
 monitored process that sends `{:drawn, rasters}` back. Only one runs at a time; a tick
 arriving while the last is still going is dropped rather than queued, so a slow frame costs a

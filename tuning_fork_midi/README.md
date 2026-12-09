@@ -32,7 +32,7 @@ alias TuningFork.Midi.{Out, Port}
 Out.stop(playing)
 ```
 
-A note becomes a note-on and a note-off; nothing is synthesised here, so whatever is listening
+A note becomes a note-on and a note-off; nothing is synthesized here, so whatever is listening
 makes the sound. Pitch becomes the nearest semitone, gain becomes velocity, and how long the
 voice sounds becomes the gap between the two messages. Every message is timed against one
 monotonic clock reading taken at the start, so a long piece does not drift.

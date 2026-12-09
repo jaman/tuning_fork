@@ -56,7 +56,7 @@ defmodule TuningFork.Composer.Json do
   A composition from plain maps.
 
   Takes a map with the keys `to_map/1` produces; anything not a map yields `Composer.new/1`.
-  Missing keys fall back to the struct's defaults and unrecognisable values are dropped.
+  Missing keys fall back to the struct's defaults and unrecognizable values are dropped.
   Never raises. Only note names, scale names and track kinds the composer already knows
   become atoms; any other string falls back to the default.
   """

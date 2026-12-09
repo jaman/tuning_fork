@@ -112,7 +112,7 @@ defmodule TuningFork.Composer.Arrangement.Bake do
       id: Keyword.get(opts, :id, arrangement.name),
       title: Keyword.get(opts, :title, arrangement.name),
       bpm: arrangement.bpm,
-      time_signature: {arrangement.metre, 4},
+      time_signature: {arrangement.meter, 4},
       key: arrangement.key,
       sample_rate: rate,
       channels: channels,
@@ -173,12 +173,12 @@ defmodule TuningFork.Composer.Arrangement.Bake do
   end
 
   defp placed(arrangement, note) do
-    bar = floor(note.beat / arrangement.metre)
+    bar = floor(note.beat / arrangement.meter)
 
     %{
       "start_s" => note.beat * Arrangement.beat_seconds(arrangement),
       "bar" => bar + 1,
-      "beat" => note.beat - bar * arrangement.metre + 1.0
+      "beat" => note.beat - bar * arrangement.meter + 1.0
     }
   end
 
@@ -204,7 +204,7 @@ defmodule TuningFork.Composer.Arrangement.Bake do
           midi_track(arrangement, stem, drums, stem.name <> " drums", @drum_channel)
       end)
 
-    Midi.encode_tracks(tracks, time_signature: {arrangement.metre, 4})
+    Midi.encode_tracks(tracks, time_signature: {arrangement.meter, 4})
   end
 
   defp midi_track(_arrangement, _stem, [], _name, _channel), do: []

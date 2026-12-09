@@ -38,7 +38,7 @@ defmodule TuningFork.MidiTest do
       assert Message.velocity(0.0) == 0
     end
 
-    test "a bend is centred at nothing and reaches both ends" do
+    test "a bend is centered at nothing and reaches both ends" do
       assert Message.bend(0.0) == <<0xE0, 0, 64>>
       assert <<0xE0, 0x7F, 0x7F>> = Message.bend(1.0)
       assert <<0xE0, 0, 0>> = Message.bend(-1.0)

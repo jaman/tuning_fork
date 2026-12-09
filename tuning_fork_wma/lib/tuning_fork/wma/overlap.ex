@@ -5,7 +5,7 @@ defmodule TuningFork.Wma.Overlap do
 
   A block of `2 * len` samples lands at `index`. Its first half fades in under a sine
   window and adds to what is there; its second half fades out and replaces what is there.
-  Next to a shorter block, a block's fade is as short as its neighbour's and centred, the
+  Next to a shorter block, a block's fade is as short as its neighbor's and centered, the
   rest of that half being kept as it is (fading in) or set to zero (fading out).
 
   When a frame's blocks are all in, `take/2` hands out the first frame of samples and

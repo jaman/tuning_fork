@@ -85,13 +85,13 @@ defmodule TuningFork.Composer.Arrangement.Clip do
   @spec audio?(t()) :: boolean()
   def audio?(%__MODULE__{kind: kind}), do: kind in @audio_kinds
 
-  @doc "The beat of the song the clip starts on, counted from 0, in a song of `metre` beats a bar."
+  @doc "The beat of the song the clip starts on, counted from 0, in a song of `meter` beats a bar."
   @spec start(t(), pos_integer()) :: float()
-  def start(%__MODULE__{bar: bar, beat: beat}, metre), do: (bar - 1) * metre + beat * 1.0
+  def start(%__MODULE__{bar: bar, beat: beat}, meter), do: (bar - 1) * meter + beat * 1.0
 
   @doc "The beat of the song the clip ends on, counted from 0."
   @spec finish(t(), pos_integer()) :: float()
-  def finish(%__MODULE__{} = clip, metre), do: start(clip, metre) + clip.beats
+  def finish(%__MODULE__{} = clip, meter), do: start(clip, meter) + clip.beats
 
   @doc """
   The notes the clip plays, each `beat` counted from the start of the song, in order.
@@ -100,8 +100,8 @@ defmodule TuningFork.Composer.Arrangement.Clip do
   step or pattern that does not read.
   """
   @spec notes(t(), pos_integer()) :: {:ok, [note()]} | {:error, String.t()}
-  def notes(%__MODULE__{kind: :notes} = clip, metre) do
-    start = start(clip, metre)
+  def notes(%__MODULE__{kind: :notes} = clip, meter) do
+    start = start(clip, meter)
 
     placed =
       for offset <- passes(clip.beats, clip.loop_beats),
@@ -113,8 +113,8 @@ defmodule TuningFork.Composer.Arrangement.Clip do
     {:ok, Enum.sort_by(placed, & &1.beat)}
   end
 
-  def notes(%__MODULE__{kind: :steps} = clip, metre) do
-    start = start(clip, metre)
+  def notes(%__MODULE__{kind: :steps} = clip, meter) do
+    start = start(clip, meter)
 
     clip.steps
     |> Enum.sort()
@@ -127,13 +127,13 @@ defmodule TuningFork.Composer.Arrangement.Clip do
     |> sorted()
   end
 
-  def notes(%__MODULE__{kind: :pattern} = clip, metre) do
+  def notes(%__MODULE__{kind: :pattern} = clip, meter) do
     with {:ok, pattern} <- Pattern.parse(clip.pattern) do
-      {:ok, pattern_notes(pattern, clip, start(clip, metre))}
+      {:ok, pattern_notes(pattern, clip, start(clip, meter))}
     end
   end
 
-  def notes(%__MODULE__{}, _metre), do: {:ok, []}
+  def notes(%__MODULE__{}, _meter), do: {:ok, []}
 
   defp sound_notes(sound, text, clip, start) do
     case Pattern.parse(text) do

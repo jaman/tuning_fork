@@ -50,7 +50,7 @@ defmodule TuningFork.Session.View do
   How tall a trace is drawn, `cycles` after the note that made it.
 
   1.0 as the note lands, falling away over about #{@fade_time} seconds to a floor of
-  #{@fade_floor}, quantised to #{@fade_steps} steps.
+  #{@fade_floor}, quantized to #{@fade_steps} steps.
 
       iex> TuningFork.Session.View.fade(0.0, 0.5)
       1.0

@@ -400,7 +400,7 @@ defmodule TuningFork.PatternTest do
       assert length(Enum.uniq(got)) == 3
     end
 
-    test "wchoose favours the heavier choice" do
+    test "wchoose favors the heavier choice" do
       got = values(P.segment(P.wchoose([{9, :common}, {1, :rare}]), 100))
 
       assert Enum.count(got, &(&1 == :common)) > Enum.count(got, &(&1 == :rare)) * 3

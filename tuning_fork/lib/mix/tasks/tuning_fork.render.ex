@@ -24,7 +24,7 @@ defmodule Mix.Tasks.TuningFork.Render do
     * `--plain` — one voice for everything, rather than one per instrument
     * `--mono` — one channel out
     * `--rate N` — samples per second, default 44100
-    * `--normalise N` — bring the result to this RMS afterwards
+    * `--normalize N` — bring the result to this RMS afterwards
     * `--quiet` — say nothing unless something is wrong
   """
 
@@ -45,7 +45,7 @@ defmodule Mix.Tasks.TuningFork.Render do
     plain: :boolean,
     mono: :boolean,
     rate: :integer,
-    normalise: :float,
+    normalize: :float,
     quiet: :boolean
   ]
 
@@ -78,7 +78,7 @@ defmodule Mix.Tasks.TuningFork.Render do
         |> Score.render(rate, channels: channels)
         |> repeat(opts[:loops] || 1)
         |> reverb(opts[:reverb], rate, channels)
-        |> normalise(opts[:normalise])
+        |> normalize(opts[:normalize])
       end)
 
     warn_if_clipped(pcm)
@@ -134,8 +134,8 @@ defmodule Mix.Tasks.TuningFork.Render do
     Fx.reverb(pcm, rate, room: room, mix: 0.22, channels: channels)
   end
 
-  defp normalise(pcm, nil), do: pcm
-  defp normalise(pcm, target), do: Mixer.normalise(pcm, target)
+  defp normalize(pcm, nil), do: pcm
+  defp normalize(pcm, target), do: Mixer.normalize(pcm, target)
 
   defp warn_if_clipped(pcm) do
     case Mixer.clipped(pcm) do

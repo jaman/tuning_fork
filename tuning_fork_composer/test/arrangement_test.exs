@@ -94,6 +94,12 @@ defmodule TuningFork.Composer.ArrangementTest do
                {:ok, arrangement}
     end
 
+    test "reads a version 1 map's metre as the meter" do
+      map = %{"format" => Json.format(), "version" => 1, "metre" => 3, "tracks" => []}
+
+      assert {:ok, %{meter: 3}} = Json.from_map(map)
+    end
+
     test "reads note names as the MIDI notes they are" do
       assert Json.pitch("C4") == {:ok, 60}
       assert Json.pitch("fs3") == {:ok, 54}

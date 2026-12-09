@@ -686,7 +686,7 @@ defmodule TuningFork.Midi do
   defp voice_for(note, seconds, tracks, opts) do
     synth = synth_for(note, opts)
     drum? = drum?(note, opts)
-    held = quantise(seconds, opts)
+    held = quantize(seconds, opts)
 
     voice =
       synth
@@ -801,7 +801,7 @@ defmodule TuningFork.Midi do
     end
   end
 
-  defp quantise(seconds, opts) do
+  defp quantize(seconds, opts) do
     case Keyword.get(opts, :quantize, 0.01) do
       nil ->
         seconds

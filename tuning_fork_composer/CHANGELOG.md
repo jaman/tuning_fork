@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+* Names use American spelling, and the old names are gone:
+  * `TuningFork.Composer.Arrangement`'s `metre` field is `meter`.
+  * The arrangement JSON is version 2, with the key `"meter"` in place of `"metre"`.
+    `TuningFork.Composer.Arrangement.Json.from_map/1` still reads version 1 maps, so saved
+    arrangements read as before. Programs that read the JSON need the new key.
+  * Documentation and messages use American spelling: color, center, gray, license,
+    behavior and the -ize words.
+
 ## [0.1.14]
 
 ### Breaking changes

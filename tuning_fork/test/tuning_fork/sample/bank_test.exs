@@ -86,7 +86,7 @@ defmodule TuningFork.Sample.BankTest do
       assert %Voice{sample: nil} = Kit.voice(%{s: "bd", bank: "RolandTR808"}, 0.25)
     end
 
-    test "a bank sample wins over a synthesised drum of the same name" do
+    test "a bank sample wins over a synthesized drum of the same name" do
       assert %Voice{sample: nil} = Kit.voice("bd", 0.25)
       :ok = Bank.put(:bd, @flac)
 

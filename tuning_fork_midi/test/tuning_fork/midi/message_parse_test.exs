@@ -10,8 +10,8 @@ defmodule TuningFork.Midi.MessageParseTest do
     assert Message.parse(Message.program(33)) == {:ok, {:program, 1, 33}}
     assert {:ok, {:bend, 1, amount}} = Message.parse(Message.bend(0.5))
     assert_in_delta amount, 0.5, 0.001
-    assert {:ok, {:bend, 1, centre}} = Message.parse(Message.bend(0.0))
-    assert_in_delta centre, 0.0, 0.001
+    assert {:ok, {:bend, 1, center}} = Message.parse(Message.bend(0.0))
+    assert_in_delta center, 0.0, 0.001
   end
 
   test "a note on at velocity zero is a note off" do

@@ -3,7 +3,7 @@ defmodule TuningFork.Xwma.Decoder do
   A way to decode xWMA. `TuningFork.Xwma.decode/1` asks each decoder in its list (see
   `TuningFork.Xwma`) whether it is available, and decodes with the first that is.
 
-  A package that decodes xWMA itself provides a module implementing this behaviour; one
+  A package that decodes xWMA itself provides a module implementing this behavior; one
   named `TuningFork.Wma` is found without configuration.
   """
 

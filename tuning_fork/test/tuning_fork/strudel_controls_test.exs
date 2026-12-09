@@ -300,9 +300,9 @@ defmodule TuningFork.StrudelControlsTest do
 
     test "the compressor pulls the peaks down" do
       {_p, loud} = bussed(s("bd*4") |> gain(1.0))
-      {_p, levelled} = bussed(s("bd*4") |> gain(1.0) |> compressor(1.0))
+      {_p, leveled} = bussed(s("bd*4") |> gain(1.0) |> compressor(1.0))
 
-      assert peak(levelled) < peak(loud)
+      assert peak(leveled) < peak(loud)
     end
 
     test "a pattern that never mentions an orbit lands on bus zero" do

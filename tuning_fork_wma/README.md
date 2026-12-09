@@ -40,7 +40,7 @@ Supported: WMA v2 (format tag `0x0161`), mono and stereo, sample rates up to 50 
 xWMA codes it. A packet that does not decode is skipped and the rest of the file still
 decodes.
 
-## Licence
+## License
 
 GNU Lesser General Public License, version 2.1 or (at your option) any later version; see
 `LICENSE`.

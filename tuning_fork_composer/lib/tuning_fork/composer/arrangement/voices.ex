@@ -5,7 +5,7 @@ defmodule TuningFork.Composer.Arrangement.Voices do
 
   Drums and the grid composer's instruments sound as `TuningFork.Composer.voice_for/2`
   makes them, so an arrangement and a grid with the same `:kit` sound alike. A `gm_` name
-  is a General MIDI soundfont, synthesised when the kit is `:synth`. `"sample:"` and a path
+  is a General MIDI soundfont, synthesized when the kit is `:synth`. `"sample:"` and a path
   plays that recording at each note's pitch. Any other name is a sample bank's.
 
       Voices.voice(arrangement, track, %{pitch: 62, sound: nil})
@@ -80,8 +80,8 @@ defmodule TuningFork.Composer.Arrangement.Voices do
   @spec voice(Arrangement.t(), Track.t(), map()) :: Voice.t() | nil
   def voice(%Arrangement{} = arrangement, %Track{} = track, note) do
     case source(track, note) do
-      {:drum, name} -> arrangement |> drum_voice(name) |> realise(nil)
-      {:pitched, name} -> arrangement |> instrument(name) |> realise(pitch(note, name))
+      {:drum, name} -> arrangement |> drum_voice(name) |> realize(nil)
+      {:pitched, name} -> arrangement |> instrument(name) |> realize(pitch(note, name))
     end
   end
 
@@ -127,9 +127,9 @@ defmodule TuningFork.Composer.Arrangement.Voices do
     end
   end
 
-  defp realise(%Voice{} = voice, nil), do: voice
-  defp realise(%Voice{} = voice, midi), do: %{voice | freq: frequency(midi)}
-  defp realise(instrument, midi) when is_function(instrument, 1), do: instrument.(midi)
+  defp realize(%Voice{} = voice, nil), do: voice
+  defp realize(%Voice{} = voice, midi), do: %{voice | freq: frequency(midi)}
+  defp realize(instrument, midi) when is_function(instrument, 1), do: instrument.(midi)
 
   defp frequency(midi), do: 440.0 * :math.pow(2.0, (midi - 69) / 12.0)
 

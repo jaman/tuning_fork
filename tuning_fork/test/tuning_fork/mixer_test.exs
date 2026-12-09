@@ -77,7 +77,7 @@ defmodule TuningFork.MixerTest do
       assert samples(Mixer.pan(pcm([1_000]), -1.0, 2)) == [1_000, 0]
     end
 
-    test "centred is equal and quieter than the mono it came from" do
+    test "centered is equal and quieter than the mono it came from" do
       [left, right] = samples(Mixer.pan(pcm([1_000]), 0.0, 2))
 
       assert left == right

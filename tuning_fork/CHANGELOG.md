@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+* Names use American spelling, and the old names are gone:
+  * `TuningFork.Mixer.centre/1` is `center/1`, and `normalise/2` and `normalise/3` are
+    `normalize/2` and `normalize/3`.
+  * `mix tuning_fork.render` takes `--normalize` in place of `--normalise`.
+  * An SFZ instrument's `:licence` is `:license`, in `TuningFork.Sfz.register/2` and in
+    `config :tuning_fork, sfz:`.
+  * Sonic Pi code keeps Sonic Pi's own names, such as `centre:` on `:bpf`.
+  * Documentation and messages use American spelling: color, center, gray, license,
+    behavior and the -ize words.
+
 ## [0.1.14]
 
 ### Breaking changes
@@ -92,7 +106,7 @@
 
 * `TuningFork.Sfz` carries no instruments of its own. The application registers the ones
   it plays with `TuningFork.Sfz.register/2` (or `register/1` for many), each with its
-  source, licence, credit and what it is, or under `config :tuning_fork, :sfz` as before;
+  source, license, credit and what it is, or under `config :tuning_fork, :sfz` as before;
   `instruments/0` lists what is registered. The FreePats, E-Pianos, Splendid Grand and
   Karoryfer entries the library used to list are gone from it.
 * `TuningFork.Sample.Fetch.settle/0` waits until every fetch and background task under way

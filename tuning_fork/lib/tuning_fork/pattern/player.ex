@@ -171,8 +171,7 @@ defmodule TuningFork.Pattern.Player do
               )
           end
 
-        {levelled(Mixer.mix(dry, wet), bus),
-         %{acc | reverbs: Map.put(acc.reverbs, orbit, reverb)}}
+        {leveled(Mixer.mix(dry, wet), bus), %{acc | reverbs: Map.put(acc.reverbs, orbit, reverb)}}
       end)
 
     case mixed do
@@ -181,7 +180,7 @@ defmodule TuningFork.Pattern.Player do
     end
   end
 
-  defp levelled(pcm, bus) do
+  defp leveled(pcm, bus) do
     gain = bus.postgain * bus.xfade
 
     pcm

@@ -1,6 +1,6 @@
 defmodule TuningFork.Wma.Coefficients do
   @moduledoc """
-  The quantised spectral coefficients of one channel of a block, coded as runs of zeros
+  The quantized spectral coefficients of one channel of a block, coded as runs of zeros
   each followed by a signed level.
 
   Each code of the codebook is a run and a level, the end of the block (the remaining

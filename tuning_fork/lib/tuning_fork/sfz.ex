@@ -9,12 +9,12 @@ defmodule TuningFork.Sfz do
 
   The library carries no instruments. The application registers the ones it uses —
   `register/2`, or the `:sfz` key of the `:tuning_fork` environment in the same shape —
-  each with its source, its licence and who to credit; `instruments/0` lists them.
+  each with its source, its license and who to credit; `instruments/0` lists them.
   `load/2` takes a registered name, a `github:` source, a URL or a local path. The kit
   loads a registered name itself the first time a pattern plays it, so `s("fingerbass")`
   in Strudel needs nothing more than the registration.
 
-      config :tuning_fork, sfz: %{"ours" => %{source: "priv/sfz/ours.sfz", licence: "CC0 1.0", credit: "us", what: "a bell"}}
+      config :tuning_fork, sfz: %{"ours" => %{source: "priv/sfz/ours.sfz", license: "CC0 1.0", credit: "us", what: "a bell"}}
 
   What is read of the format: `<control>`, `<global>`, `<master>`, `<group>` and
   `<region>` headers, opcodes on any line in any number, values with spaces, `//`
@@ -34,10 +34,10 @@ defmodule TuningFork.Sfz do
   @type entry :: {String.t(), keyword()}
   @type bank :: %{float() => [entry()]}
 
-  @typedoc "An instrument by name: where its SFZ file is, its licence, who to credit, what it is, and the keys to read."
+  @typedoc "An instrument by name: where its SFZ file is, its license, who to credit, what it is, and the keys to read."
   @type instrument :: %{
           required(:source) => String.t(),
-          required(:licence) => String.t(),
+          required(:license) => String.t(),
           required(:credit) => String.t(),
           required(:what) => String.t(),
           optional(:keys) => Range.t()
@@ -45,7 +45,7 @@ defmodule TuningFork.Sfz do
 
   @doc """
   The instruments the application has registered, by name: each a `:source` for
-  `load/2`, its `:licence`, who to `:credit`, `:what` it is and, when given, the `:keys`
+  `load/2`, its `:license`, who to `:credit`, `:what` it is and, when given, the `:keys`
   read. The library registers none of its own.
   """
   @spec instruments() :: %{String.t() => instrument()}
@@ -53,11 +53,11 @@ defmodule TuningFork.Sfz do
 
   @doc """
   Register an instrument under `name`, so `load/2` and the kit know it by that name.
-  `instrument` must carry `:source`, `:licence`, `:credit` and `:what`; `:keys` is optional.
+  `instrument` must carry `:source`, `:license`, `:credit` and `:what`; `:keys` is optional.
 
       TuningFork.Sfz.register("fingerbass", %{
         source: "github:freepats/electric-bass-YR/master/FingerBassYR 20190930.sfz",
-        licence: "CC0 1.0",
+        license: "CC0 1.0",
         credit: "FreePats, Yamaha RBX bass",
         what: "an electric bass, fingered"
       })
@@ -65,7 +65,7 @@ defmodule TuningFork.Sfz do
   @spec register(String.t(), instrument()) :: :ok
   def register(name, instrument)
       when is_binary(name) and is_map_key(instrument, :source) and
-             is_map_key(instrument, :licence) and is_map_key(instrument, :credit) and
+             is_map_key(instrument, :license) and is_map_key(instrument, :credit) and
              is_map_key(instrument, :what) do
     Application.put_env(:tuning_fork, :sfz, Map.put(instruments(), name, instrument))
   end
@@ -257,7 +257,7 @@ defmodule TuningFork.Sfz do
 
     * `:base` — required; the path or URL the file was read from
     * `:velocity` — the layer to take, default 100
-    * `:keys` — a range of MIDI numbers; regions whose key centre lies outside it are left out
+    * `:keys` — a range of MIDI numbers; regions whose key center lies outside it are left out
   """
   @spec bank(t(), keyword()) :: bank()
   def bank(%{control: control, regions: regions}, opts) do
@@ -282,7 +282,7 @@ defmodule TuningFork.Sfz do
     Map.has_key?(region, "sample") and
       Map.get(region, "trigger", "attack") in ["attack", "first"] and
       in_velocity?(region, velocity) and no_controller?(region) and switch_default?(region) and
-      (keys == nil or trunc(centre(region)) in keys)
+      (keys == nil or trunc(center(region)) in keys)
   end
 
   defp in_velocity?(region, velocity),
@@ -298,9 +298,9 @@ defmodule TuningFork.Sfz do
   defp switch_default?(_region), do: true
 
   defp note(region),
-    do: centre(region) - number(region, "transpose", 0) - number(region, "tune", 0) / 100
+    do: center(region) - number(region, "transpose", 0) - number(region, "tune", 0) / 100
 
-  defp centre(region) do
+  defp center(region) do
     cond do
       Map.has_key?(region, "pitch_keycenter") ->
         key_number(region["pitch_keycenter"])

@@ -306,14 +306,14 @@ defmodule TuningFork.SonicPi.Synth do
 
   defp shaped(voice, opts, preset) do
     voice
-    |> levelled(opts)
+    |> leveled(opts)
     |> panned(opts)
     |> filtered(opts, preset)
     |> plucked(preset)
     |> passed_through(opts)
   end
 
-  defp levelled(voice, opts) do
+  defp leveled(voice, opts) do
     amp = Keyword.get(opts, :amp, 1.0) / 1.0
     %{voice | gain: min(voice.gain * amp, 1.0)}
   end

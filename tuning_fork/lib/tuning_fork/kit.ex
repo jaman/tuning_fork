@@ -568,7 +568,7 @@ defmodule TuningFork.Kit do
       iex> "RolandTR909" in TuningFork.Kit.banks()
       true
 
-  These are adjustments to the drums this kit synthesises, so `bank("RolandTR808")` gives the
+  These are adjustments to the drums this kit synthesizes, so `bank("RolandTR808")` gives the
   long booming kick that name is known for while the recording registered as
   `RolandTR808_bd` has not arrived, or where there is none. A name not here changes nothing,
   so a pattern written for a bank that is not loaded still plays.

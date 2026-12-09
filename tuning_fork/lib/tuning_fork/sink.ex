@@ -1,6 +1,6 @@
 defmodule TuningFork.Sink do
   @moduledoc """
-  The behaviour of an output for mixed samples: opened once, written to in chunks, closed.
+  The behavior of an output for mixed samples: opened once, written to in chunks, closed.
   """
 
   @type t :: term()

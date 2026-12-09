@@ -225,7 +225,7 @@ defmodule TuningFork.PartTest do
       assert shapes == [60.0, 400.0, 60.0]
     end
 
-    test "a step can carry its own options, for a note held while its neighbours are not" do
+    test "a step can carry its own options, for a note held while its neighbors are not" do
       [{_one, held}, {_two, short}] =
         part(synth: Voice.new(), bpm: 120)
         |> steps([{:a3, release: 4.0}, :c4], 0.5)

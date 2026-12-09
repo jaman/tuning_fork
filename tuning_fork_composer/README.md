@@ -89,7 +89,7 @@ A step is one of three things:
 {3, 4}      # scale degree 3, held over 4 steps
 ```
 
-Read them with `Track.read/1`, which normalises all three to `{degree, length}`, and build
+Read them with `Track.read/1`, which normalizes all three to `{degree, length}`, and build
 them with `Track.write/2`. Degree 1 is the first note of `Composer.scale(project)`.
 
 ## Writing a front end

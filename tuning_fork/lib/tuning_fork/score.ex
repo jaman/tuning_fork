@@ -34,7 +34,7 @@ defmodule TuningFork.Score do
     %__MODULE__{
       bpm: Keyword.get(opts, :bpm, 120.0) * 1.0,
       beats: Keyword.get(opts, :beats, 16) * 1.0,
-      changes: opts |> Keyword.get(:changes, []) |> normalise_changes()
+      changes: opts |> Keyword.get(:changes, []) |> normalize_changes()
     }
   end
 
@@ -45,7 +45,7 @@ defmodule TuningFork.Score do
   """
   @spec tempo(t(), number(), number()) :: t()
   def tempo(%__MODULE__{} = score, beat, bpm) do
-    %{score | changes: normalise_changes(score.changes ++ [{beat * 1.0, bpm * 1.0}])}
+    %{score | changes: normalize_changes(score.changes ++ [{beat * 1.0, bpm * 1.0}])}
   end
 
   @doc """
@@ -73,7 +73,7 @@ defmodule TuningFork.Score do
     score |> tempo_map() |> backward(seconds * 1.0, 0.0)
   end
 
-  defp normalise_changes(changes) do
+  defp normalize_changes(changes) do
     changes
     |> Enum.map(fn {beat, bpm} -> {beat * 1.0, bpm * 1.0} end)
     |> Enum.sort_by(&elem(&1, 0))
@@ -178,7 +178,7 @@ defmodule TuningFork.Score do
     {placed, _rendered} =
       Enum.flat_map_reduce(notes, %{}, fn {beat, voice}, cache ->
         offset = trunc(beat_to_seconds(score, beat) * rate)
-        {pcm, cache} = synthesise(voice, rate, cache)
+        {pcm, cache} = synthesize(voice, rate, cache)
         placed = pcm |> Mixer.scale(voice.gain) |> Mixer.pan(voice.pan, channels)
 
         {wrap(offset, placed, frames, channels), cache}
@@ -194,7 +194,7 @@ defmodule TuningFork.Score do
 
   defp fold(pcm, frames, channels), do: Mixer.fold(pcm, frames, channels)
 
-  defp synthesise(voice, rate, cache) do
+  defp synthesize(voice, rate, cache) do
     key = %{voice | gain: 1.0, pan: 0.0, sample: sample_key(voice.sample)}
 
     case cache do
@@ -274,7 +274,7 @@ defmodule TuningFork.Score do
     %__MODULE__{
       bpm: bpm * 1.0,
       beats: beats * 1.0,
-      changes: opts |> Keyword.get(:changes, []) |> normalise_changes(),
+      changes: opts |> Keyword.get(:changes, []) |> normalize_changes(),
       notes: Enum.flat_map(plain, &Part.notes/1),
       layers: Enum.map(effected, &%{fx: &1.fx, notes: Part.notes(&1)})
     }

@@ -17,4 +17,4 @@ Registration with `TuningFork.Sample.Bank` happens when the application starts, 
 what lets `TuningFork.Kit`, a Strudel `s("bd_haus")` and Sonic Pi's `sample :bd_haus` find
 them by name with nothing else configured. A pitched recording plays at its own speed unless
 the voice is told its root, and an index after the name (`bass_hit_c:7`) is read as semitones
-up, as it is for a synthesised drum.
+up, as it is for a synthesized drum.

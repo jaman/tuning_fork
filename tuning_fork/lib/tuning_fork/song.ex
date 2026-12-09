@@ -21,8 +21,8 @@ defmodule TuningFork.Song do
 
       {
         "format": 1,
-        "id": "night-harbour",
-        "title": "Night Harbour",
+        "id": "night-harbor",
+        "title": "Night Harbor",
         "bpm": 112.0,
         "time_signature": [4, 4],
         "key": {"tonic": "D", "mode": "minor"},
@@ -124,7 +124,7 @@ defmodule TuningFork.Song do
   @doc """
   Read the manifest of the bundle at `path` — a directory, or the `song.json` itself.
 
-  Parses and normalises only; the recordings it names are not opened.
+  Parses and normalizes only; the recordings it names are not opened.
   """
   @spec read(Path.t()) :: {:ok, t()} | {:error, term()}
   def read(path) do

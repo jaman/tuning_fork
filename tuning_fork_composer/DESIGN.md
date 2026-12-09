@@ -25,7 +25,7 @@ scale. `set_length/4` and `grow/4` find the note from anywhere inside it, so a d
 starts mid-note lengthens that note; both clamp at the next note so notes never overlap.
 
 The menus a front end can draw (`drums/0`, `instruments/0`, `scales/0`, `settings/0`) are
-plain lists so a front end does not have to know the sound catalogue.
+plain lists so a front end does not have to know the sound catalog.
 
 `to_source/1` writes `TuningFork.Part` source that runs anywhere; `to_score/1` builds a
 `TuningFork.Score` directly for playing without evaluating source. Both skip muted and empty
@@ -45,7 +45,7 @@ A track is one row of the grid: an instrument and one entry per step. The `:step
 always the grid's width; `resize/2` grows it with rests or cuts it short.
 
 A step has three forms: `0` for silence, a bare scale degree for a note one step long, and
-`{degree, length}` for a note held over several steps. `read/1` normalises all three to
+`{degree, length}` for a note held over several steps. `read/1` normalizes all three to
 `{degree, length}` and `write/2` produces the shortest form, so callers never pattern match
 on the raw step. A `:drum` row only ever holds `0` or `1`; degree and length mean nothing to
 it, and switching a track's kind to `:drum` flattens every degree to `1`.
@@ -62,7 +62,7 @@ lists, and back. The shape survives a round trip through JSON without a codec, w
 a browser, a file, or a notebook's saved attributes need. JSON has no tuples, so a held step
 is carried as `%{"d" => degree, "n" => length}` and a step one long is the bare degree.
 
-`from_map/1` never raises: missing keys fall back to defaults and unrecognisable values are
+`from_map/1` never raises: missing keys fall back to defaults and unrecognizable values are
 dropped. Only note names, scale names and track kinds the composer already knows are turned
 into atoms, so untrusted input cannot grow the atom table.
 

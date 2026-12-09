@@ -137,7 +137,7 @@ defmodule TuningFork.Composer do
         [whole(project)]
 
       list ->
-        case list |> Enum.map(&normalise_section/1) |> Enum.reject(&is_nil/1) do
+        case list |> Enum.map(&normalize_section/1) |> Enum.reject(&is_nil/1) do
           [] -> [whole(project)]
           sections -> sections
         end
@@ -157,7 +157,7 @@ defmodule TuningFork.Composer do
   @spec add_section(t(), String.t(), pos_integer(), keyword()) :: t()
   def add_section(%__MODULE__{} = project, name, bars, opts \\ []) do
     section =
-      normalise_section(%{name: name, bars: bars, tracks: Keyword.get(opts, :tracks)})
+      normalize_section(%{name: name, bars: bars, tracks: Keyword.get(opts, :tracks)})
 
     existing = if project.sections == [], do: [], else: project.sections
     %{project | sections: existing ++ [section]}
@@ -234,7 +234,7 @@ defmodule TuningFork.Composer do
   defp cast(:kit, _value, current), do: current
 
   defp cast(:sections, value, _current) when is_list(value) do
-    value |> Enum.map(&normalise_section/1) |> Enum.reject(&is_nil/1)
+    value |> Enum.map(&normalize_section/1) |> Enum.reject(&is_nil/1)
   end
 
   defp cast(:sections, _value, current), do: current
@@ -254,14 +254,14 @@ defmodule TuningFork.Composer do
 
   defp to_number(_value, default), do: default
 
-  defp normalise_section(section) when is_map(section) do
+  defp normalize_section(section) when is_map(section) do
     name = section |> field(:name, "section") |> to_string()
     bars = section |> field(:bars, 1) |> to_number(1) |> trunc() |> max(1)
 
     %{name: name, bars: bars, tracks: section |> field(:tracks, nil) |> track_indexes()}
   end
 
-  defp normalise_section(_anything_else), do: nil
+  defp normalize_section(_anything_else), do: nil
 
   defp field(map, key, default), do: Map.get(map, key, Map.get(map, to_string(key), default))
 

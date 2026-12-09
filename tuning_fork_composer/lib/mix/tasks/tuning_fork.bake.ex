@@ -7,7 +7,7 @@ defmodule Mix.Tasks.TuningFork.Bake do
 
       mix tuning_fork.bake song.json
       mix tuning_fork.bake song.json --out priv/music/night --rate 48000
-      mix tuning_fork.bake song.json --id night --title "Night Harbour"
+      mix tuning_fork.bake song.json --id night --title "Night Harbor"
       mix tuning_fork.bake river.arrangement.json --playable lead
 
   The input is the JSON `TuningFork.Composer.Json.to_map/1` writes for a grid composition,

@@ -72,7 +72,7 @@ A synth keeps its state between renders: patches sent by sysex stay until it is 
 
 Building needs a C compiler only; Munt is found at run time.
 
-## Licence
+## License
 
 MIT, see `LICENSE`. Munt is not bundled: it is loaded from your own installation, under
-its own licence, and the MT-32 and CM-32L ROMs are your own.
+its own license, and the MT-32 and CM-32L ROMs are your own.

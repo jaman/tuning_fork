@@ -10,8 +10,8 @@ defmodule TuningFork.Composer.Arrangement.Json do
 
       {
         "format": "tuning_fork.arrangement",
-        "version": 1,
-        "name": "river", "bpm": 132.0, "metre": 4,
+        "version": 2,
+        "name": "river", "bpm": 132.0, "meter": 4,
         "key": {"tonic": "D", "mode": "minor"},
         "kit": "synth", "gain": 0.5, "reverb": 0.3, "bars": null,
         "sections": [{"name": "road", "bar": 1, "bars": 8}],
@@ -34,7 +34,8 @@ defmodule TuningFork.Composer.Arrangement.Json do
         ]
       }
 
-  `from_map/1` also takes pitches as note names (`"C4"` is 60, `"F#3"` or `"fs3"` is 54).
+  `from_map/1` also reads version 1 maps, which name the meter `"metre"`, and takes
+  pitches as note names (`"C4"` is 60, `"F#3"` or `"fs3"` is 54).
   Fields it does not know, on the arrangement, a track or a clip, are kept in `:extra` and
   written back by `to_map/1`.
   """
@@ -43,8 +44,8 @@ defmodule TuningFork.Composer.Arrangement.Json do
   alias TuningFork.Composer.Arrangement.{Clip, Track}
 
   @format "tuning_fork.arrangement"
-  @version 1
-  @top ~w(format version name bpm metre key kit gain reverb bars sections markers tracks)
+  @version 2
+  @top ~w(format version name bpm meter key kit gain reverb bars sections markers tracks)
   @track_fields ~w(name instrument gain_db pan send mute solo mono clips)
   @clip_fields ~w(kind bar beat beats notes loop_beats steps step pattern pitches chords strudel loop recording offset)
   @semitones %{"c" => 0, "d" => 2, "e" => 4, "f" => 5, "g" => 7, "a" => 9, "b" => 11}
@@ -61,7 +62,7 @@ defmodule TuningFork.Composer.Arrangement.Json do
       "version" => @version,
       "name" => arrangement.name,
       "bpm" => arrangement.bpm,
-      "metre" => arrangement.metre,
+      "meter" => arrangement.meter,
       "key" => arrangement.key,
       "kit" => to_string(arrangement.kit),
       "gain" => arrangement.gain,
@@ -79,9 +80,11 @@ defmodule TuningFork.Composer.Arrangement.Json do
   """
   @spec from_map(map()) :: {:ok, Arrangement.t()} | {:error, String.t()}
   def from_map(%{} = map) do
+    map = upgraded(map)
+
     with :ok <- format_ok(map),
          {:ok, bpm} <- positive(map, "bpm", 120.0),
-         {:ok, metre} <- whole(map, "metre", 4, "the arrangement"),
+         {:ok, meter} <- whole(map, "meter", 4, "the arrangement"),
          {:ok, sections} <- each(map["sections"], "sections", &section/2),
          {:ok, markers} <- each(map["markers"], "markers", &marker/2),
          {:ok, tracks} <- each(map["tracks"], "tracks", &track/2) do
@@ -89,7 +92,7 @@ defmodule TuningFork.Composer.Arrangement.Json do
        Arrangement.new(
          name: to_string(map["name"] || "song"),
          bpm: bpm,
-         metre: metre,
+         meter: meter,
          key: map["key"],
          kit: kit(map["kit"]),
          gain: number(map["gain"], 0.5),
@@ -128,6 +131,14 @@ defmodule TuningFork.Composer.Arrangement.Json do
 
   defp in_range(midi, _name) when midi in 0..127, do: {:ok, midi}
   defp in_range(_midi, name), do: {:error, "#{inspect(name)} is outside MIDI's 0 to 127"}
+
+  defp upgraded(%{"format" => @format, "version" => 1} = map) do
+    {meter, rest} = Map.pop(map, "metre")
+    rest = Map.put(rest, "version", @version)
+    if meter == nil, do: rest, else: Map.put(rest, "meter", meter)
+  end
+
+  defp upgraded(map), do: map
 
   defp format_ok(%{"format" => @format, "version" => @version}), do: :ok
 

@@ -1,6 +1,6 @@
 defmodule TuningFork do
   @moduledoc """
-  Sound synthesised on the BEAM: play a `TuningFork.Voice` on a `TuningFork.Stage`.
+  Sound synthesized on the BEAM: play a `TuningFork.Voice` on a `TuningFork.Stage`.
 
       {:ok, _pid} = TuningFork.Stage.start_link(sink: TuningFork.Sink.Speaker)
       TuningFork.play(TuningFork.Voice.new(shape: :sine, freq: 440.0))

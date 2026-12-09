@@ -1,6 +1,6 @@
 defmodule TuningFork.Wma.Spectrum do
   @moduledoc """
-  The MDCT coefficients of one channel of a block: the quantised coefficients scaled by
+  The MDCT coefficients of one channel of a block: the quantized coefficients scaled by
   the envelope and the block's gain, and, when the stream uses noise coding, noise in
   the bands sent as noise and a little noise under every coded coefficient.
 
@@ -13,7 +13,7 @@ defmodule TuningFork.Wma.Spectrum do
   alias TuningFork.Wma.Noise
 
   @type channel :: %{
-          quantised: [float()],
+          quantized: [float()],
           exponents: Exponents.t(),
           noise_flags: [boolean()],
           gains: [integer() | nil]
@@ -36,7 +36,7 @@ defmodule TuningFork.Wma.Spectrum do
     mult = multiplier(channel, block)
 
     {values, _index} =
-      Enum.map_reduce(channel.quantised, 0, fn value, index ->
+      Enum.map_reduce(channel.quantized, 0, fn value, index ->
         {value * Exponents.at(channel.exponents, size_index, index, 0) * mult, index + 1}
       end)
 
@@ -49,7 +49,7 @@ defmodule TuningFork.Wma.Spectrum do
     powers = powers(channel, block)
     context = %{channel: channel, block: block, mult: mult, last_power: last_power(powers)}
 
-    start = %{base: 0, values: [], quantised: channel.quantised, noise_index: noise_index}
+    start = %{base: 0, values: [], quantized: channel.quantized, noise_index: noise_index}
     low = coded(start, context, bands.high_band_start)
 
     high =
@@ -80,8 +80,8 @@ defmodule TuningFork.Wma.Spectrum do
 
   defp coded(state, context, width) do
     %{channel: %{exponents: exponents}, block: %{size_index: size_index}, mult: mult} = context
-    %{base: base, values: values, quantised: quantised, noise_index: noise_index} = state
-    {taken, rest} = Enum.split(quantised, width)
+    %{base: base, values: values, quantized: quantized, noise_index: noise_index} = state
+    {taken, rest} = Enum.split(quantized, width)
 
     {values, _index} =
       Enum.reduce(taken, {values, 0}, fn value, {values, index} ->
@@ -92,7 +92,7 @@ defmodule TuningFork.Wma.Spectrum do
     %{
       base: base + Exponents.span(exponents, size_index, width),
       values: values,
-      quantised: rest,
+      quantized: rest,
       noise_index: noise_index + width
     }
   end
