@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-### Changed
+### Breaking changes
 
 * Names use American spelling, and the old names are gone:
   * `TuningFork.Mixer.centre/1` is `center/1`, and `normalise/2` and `normalise/3` are
@@ -11,8 +11,11 @@
   * An SFZ instrument's `:licence` is `:license`, in `TuningFork.Sfz.register/2` and in
     `config :tuning_fork, sfz:`.
   * Sonic Pi code keeps Sonic Pi's own names, such as `centre:` on `:bpf`.
-  * Documentation and messages use American spelling: color, center, gray, license,
-    behavior and the -ize words.
+
+### Changed
+
+* Documentation and messages use American spelling: color, center, gray, license,
+  behavior and the -ize words.
 
 ## [0.1.14]
 
